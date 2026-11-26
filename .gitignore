@@ -1,0 +1,25 @@
+# Compiled Java bytecode & build outputs
+*.class
+*.jar
+*.war
+*.ear
+out/
+target/
+build/
+
+# Gradle
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IntelliJ IDEA & VS Code
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+hs_err_pid*
