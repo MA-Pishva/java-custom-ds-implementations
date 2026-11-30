@@ -504,68 +504,24 @@ public class MyStr extends Object implements IString {
     }
 
     private MyStr trim(Elm value) {
-        Elm trimValue = new Elm(LEN);
-        MyStr trimStr = new MyStr();
-        trimStr.value = trimValue;
-        int index;
+        int len = length(value);
+        int start = 0;
+        while (start < len && charAt(value, start) == ' ')
+start++;
 
-        index = removeBeginSpaces(value);
-        removeEndSpaces(value, trimValue, index);
+int end = len - 1;
+while (end >= start && charAt(value, end) == ' ')
+end--;
 
-        return trimStr;
-    }
-
-    private int removeBeginSpaces(Elm value) {
-        int index;
-        for (index = 0; index < length(); index++) {
-            if (value.get(elmIndex(index)) != ' ')
-                break;
-
-            if (isEndElm(index))
-                value = value.getNext();
-        }
-        return index;
-    }
-
-    private void removeEndSpaces(Elm value, Elm trimValue, int index) {
-        Elm spaces = new Elm(LEN);
-        if (isEndElm(index))
-            value = value.getNext();
-
-        for (; index < length(); index++) {
-            if (value.get(elmIndex(index)) != ' ') {
-                add(spaces, trimValue);
-                if (trimValue.isFull())
-                    trimValue = buildNextElm(trimValue);
-                trimValue.set(value.get(elmIndex(index)));
-                spaces = new Elm(LEN);
-            } else {
-                if (spaces.isFull())
-                    spaces = buildNextElm(spaces);
-                spaces.set(value.get(elmIndex(index)));
-            }
-
-            if (isEndElm(index))
-                value = value.getNext();
-        }
-    }
-
-    private void add(Elm spaces, Elm trimValue) {
-        if (spaces.isEmpty())
-            return;
-        while (true) {
-            for (int i = 0; i < 4; i++) {
-                if (trimValue.isFull())
-                    trimValue = buildNextElm(trimValue);
-                if (!spaces.isIndexNull(elmIndex(i)))
-                    trimValue.set(spaces.get(elmIndex(i)));
-            }
-            if (spaces.hasNext())
-                spaces = spaces.getNext();
-            else
-                break;
-        }
-    }
+MyStr trimStr = new MyStr();
+Elm trimValue = trimStr.value;
+for (int i = start; i <= end; i++) {
+if (trimValue.isFull())
+trimValue = buildNextElm(trimValue);
+trimValue.set(charAt(value, i));
+}
+return trimStr;
+}
 
     private boolean equal(Elm value, CharSequence ch) {
         if (length() != ch.length())
